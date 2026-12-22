@@ -25,6 +25,11 @@ jobs:
         with:
           gradle-version: '8.7'
 
+            - name: Enable AndroidX
+        run: |
+          mkdir -p extracted/android-app
+          echo "android.useAndroidX=true" >> extracted/android-app/gradle.properties
+
       - name: Extract NovaPad ZIP
         run: unzip -q NovaPad-HP-Android.zip -d extracted
 
